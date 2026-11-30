@@ -19,9 +19,20 @@
 
 <br/>
 
-<img src="./assets/preview.png" alt="OBS Recording Panel widget preview" width="220" />
+<img src="./assets/preview.png" alt="OBS Recording Panel in KDE Plasma 6 panel with hover tooltip" width="100%" />
 
 </div>
+
+---
+
+## 🖼️ States & Themes
+
+<p align="center">
+  <img src="./assets/preview-states.png" alt="Widget states and 3 Hz OBS freeze detector" width="100%" />
+</p>
+<p align="center">
+  <img src="./assets/preview-themes.png" alt="KDE Breeze Dark and Breeze Light theme adaptation" width="100%" />
+</p>
 
 ---
 

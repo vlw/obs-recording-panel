@@ -19,9 +19,20 @@
 
 <br/>
 
-<img src="./assets/preview.png" alt="Превью виджета OBS Recording Panel" width="220" />
+<img src="./assets/preview.png" alt="OBS Recording Panel на панели KDE Plasma 6 с всплывающей подсказкой" width="100%" />
 
 </div>
+
+---
+
+## 🖼️ Состояния и темы
+
+<p align="center">
+  <img src="./assets/preview-states.png" alt="Состояния виджета и детектор зависания OBS 3 Гц" width="100%" />
+</p>
+<p align="center">
+  <img src="./assets/preview-themes.png" alt="Адаптация к темам KDE Breeze Dark и Breeze Light" width="100%" />
+</p>
 
 ---
 
