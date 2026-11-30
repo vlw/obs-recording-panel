@@ -1,0 +1,7 @@
+dist/
+*.plasmoid
+.DS_Store
+.build/
+macos/dist/
+__pycache__/
+*.pyc

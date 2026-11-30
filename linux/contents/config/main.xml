@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+ <kcfgfile name=""/>
+ <group name="General">
+  <entry name="serverUrl" type="String"><default>ws://127.0.0.1:4455</default></entry>
+  <entry name="password" type="String"><default></default></entry>
+  <entry name="microphone" type="String"><default>Микр/доп</default></entry>
+  <entry name="targetMinutes" type="Int"><default>480</default><min>1</min><max>10080</max></entry>
+  <entry name="warningMinutes" type="Int"><default>15</default><min>0</min><max>1440</max></entry>
+  <entry name="fontSize" type="Int"><default>12</default><min>8</min><max>28</max></entry>
+ </group>
+</kcfg>

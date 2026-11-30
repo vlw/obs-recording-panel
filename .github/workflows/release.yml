@@ -1,0 +1,95 @@
+name: Build & Release (Linux Plasmoid)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test & Package Linux Plasmoid
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run unit tests
+        run: node linux/tests/check.js
+
+      - name: Verify tag matches metadata.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          META_VER="$(python3 -c 'import json; print(json.load(open("linux/metadata.json"))["KPlugin"]["Version"])')"
+          if [ "$TAG_VER" != "$META_VER" ]; then
+            echo "Tag version ($TAG_VER) does not match linux/metadata.json ($META_VER)" >&2
+            exit 1
+          fi
+
+      - name: Build .plasmoid package
+        run: bash linux/build.sh --skip-tests
+
+      - name: Generate build provenance attestation
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: "dist/obs-recording-panel-*.plasmoid"
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PKG="$(ls dist/obs-recording-panel-*.plasmoid)"
+          PKG_BASE="$(basename "$PKG")"
+          CHECKSUM="$(cat dist/SHA256SUMS.txt)"
+
+          cat <<EOF > release_notes.md
+          ## OBS Recording Panel — KDE Plasma Widget (${GITHUB_REF_NAME})
+
+          Linux KDE Plasma 6 widget for monitoring and controlling OBS Studio recording directly from your panel via OBS WebSocket 5.
+
+          ### Installation
+          \`\`\`bash
+          kpackagetool6 --type Plasma/Applet --install ${PKG_BASE}
+          \`\`\`
+
+          To upgrade an existing installation:
+          \`\`\`bash
+          kpackagetool6 --type Plasma/Applet --upgrade ${PKG_BASE}
+          \`\`\`
+
+          ### Verification
+          This release artifact includes a GitHub Build Provenance Attestation and SHA-256 checksum:
+
+          \`\`\`text
+          ${CHECKSUM}
+          \`\`\`
+
+          Verify provenance with GitHub CLI:
+          \`\`\`bash
+          gh attestation verify ${PKG_BASE} --repo ${{ github.repository }}
+          \`\`\`
+          EOF
+
+          gh release create "${GITHUB_REF_NAME}" \
+            "$PKG" \
+            dist/SHA256SUMS.txt \
+            --title "OBS Recording Panel ${GITHUB_REF_NAME} (KDE Plasma)" \
+            --notes-file release_notes.md \
+            --verify-tag

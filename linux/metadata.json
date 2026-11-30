@@ -1,0 +1,19 @@
+{
+  "KPlugin": {
+    "Id": "local.obs.recording-panel.v4",
+    "Name": "OBS · Запись",
+    "Description": "Время записи, остаток, пауза и микрофон OBS",
+    "Icon": "media-record",
+    "Version": "1.2.1",
+    "License": "MIT",
+    "Authors": [
+      {
+        "Name": "Vladimir Bely"
+      }
+    ],
+    "Website": "https://github.com/vlw/obs-recording-panel",
+    "Category": "Multimedia"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.6"
+}
