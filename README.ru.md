@@ -32,6 +32,7 @@
 - **Кнопка паузы / продолжения** — управление паузой записи прямо с панели KDE (активна только во время записи; паузы не расходуют остаток).
 - **Кнопка микрофона OBS** — переключает mute выбранного аудиоисточника только внутри OBS, с мигающей красной точкой (1 Гц), когда микрофон включён.
 - **Цветовые предупреждения** — остаток желтеет за заданное число минут до цели и краснеет на `00:00` (запись автоматически не останавливается).
+- **Детектор зависания OBS** — если OBS рапортует, что запись идёт, но время записи перестало двигаться (≥ 5 с), или кнопка паузы/микрофона не сработала в течение 1 с, вместо красного кружочка начинает **моргать крупный жёлтый треугольник с `!` (3 Гц)**, подсвечивается не сработавшая кнопка, а в подсказке вместо «уплывающего» прогноза появляется предупреждение о зависании.
 - **Автопереподключение и нулевая нагрузка** — чистый QML/JS с прямым подключением по OBS WebSocket v5 (`SHA-256` авторизация), без фоновых демонов, поддержка горизонтальной и вертикальной панели Plasma.
 
 ---
@@ -58,16 +59,16 @@
 1. Скачайте `obs-recording-panel-vX.Y.Z.plasmoid` со страницы [последнего релиза](https://github.com/vlw/obs-recording-panel/releases/latest).
 2. *(Опционально)* Проверьте криптографическую аттестацию сборки GitHub и SHA-256:
    ```bash
-   gh attestation verify obs-recording-panel-v1.2.1.plasmoid --repo vlw/obs-recording-panel
+   gh attestation verify obs-recording-panel-v1.3.0.plasmoid --repo vlw/obs-recording-panel
    sha256sum -c SHA256SUMS.txt
    ```
 3. Установите виджет:
    ```bash
-   kpackagetool6 --type Plasma/Applet --install obs-recording-panel-v1.2.1.plasmoid
+   kpackagetool6 --type Plasma/Applet --install obs-recording-panel-v1.3.0.plasmoid
    ```
    Для обновления уже установленного виджета:
    ```bash
-   kpackagetool6 --type Plasma/Applet --upgrade obs-recording-panel-v1.2.1.plasmoid
+   kpackagetool6 --type Plasma/Applet --upgrade obs-recording-panel-v1.3.0.plasmoid
    ```
 4. Нажмите правой кнопкой по панели KDE → **Добавить виджеты…** → найдите **OBS · Запись** и добавьте на панель.
 

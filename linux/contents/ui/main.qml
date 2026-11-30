@@ -7,15 +7,28 @@ import "../code/Logic.js" as Logic
 PlasmoidItem {
     id: root
     property double wallClock: Date.now()
+    readonly property string alertBanner: obs.recordingStalled
+        ? "⚠ OBS завис: запись не двигается уже " + Logic.exactTime(obs.stalledSeconds)
+        : obs.unresponsive
+        ? "⚠ OBS не отвечает на запросы"
+        : obs.alertMessage
     readonly property string completionHint: !obs.connected || !obs.recordKnown || !obs.recording ? ""
+        : obs.hasAlert ? alertBanner
         : obs.duration >= Plasmoid.configuration.targetMinutes * 60 ? "Заданная длительность достигнута"
         : "Завершение ожидается: " + Logic.expectedFinish(wallClock, obs.duration, Plasmoid.configuration.targetMinutes)
           + (obs.paused ? " (если продолжить сейчас)" : "")
     Timer { interval: 1000; running: true; repeat: true; onTriggered: root.wallClock = Date.now() }
     preferredRepresentation: fullRepresentation
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground
-    toolTipMainText: !obs.connected ? "OBS · Нет соединения" : !obs.recordKnown ? "OBS · Ожидание данных" : !obs.recording ? "OBS · Запись не идёт" : obs.paused ? "OBS · Пауза" : "OBS · Запись"
-    toolTipSubText: (obs.errorMessage ? obs.errorMessage + "\n" : "")
+    toolTipMainText: !obs.connected ? "OBS · Нет соединения"
+        : obs.recordingStalled ? "⚠ OBS · Зависание записи!"
+        : obs.unresponsive || obs.pauseAlert || obs.micAlert ? "⚠ OBS · Не отвечает!"
+        : !obs.recordKnown ? "OBS · Ожидание данных"
+        : !obs.recording ? "OBS · Запись не идёт"
+        : obs.paused ? "OBS · Пауза"
+        : "OBS · Запись"
+    toolTipSubText: (alertBanner ? alertBanner + "\n" : "")
+        + (obs.errorMessage && obs.errorMessage !== alertBanner ? obs.errorMessage + "\n" : "")
         + ("Записано: " + Logic.exactTime(obs.duration)
         + "\nОсталось: " + Logic.exactTime(Math.max(0, Plasmoid.configuration.targetMinutes * 60 - obs.duration))
         + "\nМикрофон: " + obs.microphone + (obs.micKnown ? (obs.muted ? " · выключен" : " · включён") : " · недоступен"))

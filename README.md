@@ -32,6 +32,7 @@
 - **Pause & Resume control** — toggle recording pause directly from the KDE panel (active only during recording; pauses do not consume remaining target time).
 - **OBS Microphone toggle** — mute/unmute a chosen OBS audio input directly from the panel, with a 1 Hz blinking red dot while unmuted.
 - **Visual threshold warnings** — remaining time turns amber near your configured warning threshold and red at `00:00` (never stops OBS automatically).
+- **Freeze & unresponsive OBS detector** — if OBS reports active recording while its recording clock stops advancing (≥ 5 s), or if a Pause/Resume/Microphone click fails to take effect within 1 s, the recording dot is replaced by a large **3 Hz blinking yellow warning triangle (`⚠`)**, the affected button flashes yellow, and the tooltip warns that OBS is frozen instead of showing a misleading ETA.
 - **Auto-reconnect & low overhead** — pure QML/JS with direct OBS WebSocket v5 (`SHA-256` auth), no background daemons, supports both horizontal and vertical Plasma panels.
 
 ---
@@ -58,16 +59,16 @@
 1. Download `obs-recording-panel-vX.Y.Z.plasmoid` from the [Latest Release](https://github.com/vlw/obs-recording-panel/releases/latest).
 2. *(Optional)* Verify the GitHub build provenance attestation and SHA-256 checksum:
    ```bash
-   gh attestation verify obs-recording-panel-v1.2.1.plasmoid --repo vlw/obs-recording-panel
+   gh attestation verify obs-recording-panel-v1.3.0.plasmoid --repo vlw/obs-recording-panel
    sha256sum -c SHA256SUMS.txt
    ```
 3. Install the widget:
    ```bash
-   kpackagetool6 --type Plasma/Applet --install obs-recording-panel-v1.2.1.plasmoid
+   kpackagetool6 --type Plasma/Applet --install obs-recording-panel-v1.3.0.plasmoid
    ```
    To upgrade an existing installation:
    ```bash
-   kpackagetool6 --type Plasma/Applet --upgrade obs-recording-panel-v1.2.1.plasmoid
+   kpackagetool6 --type Plasma/Applet --upgrade obs-recording-panel-v1.3.0.plasmoid
    ```
 4. Right-click your KDE panel → **Add Widgets…** → search for **OBS · Запись** and add it to the panel.
 

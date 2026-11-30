@@ -57,3 +57,21 @@ function expectedFinish(nowMilliseconds, durationSeconds, targetMinutes) {
     return String(finish.getHours()).padStart(2, "0") + ":"
         + String(finish.getMinutes()).padStart(2, "0");
 }
+
+// Pure step function for detecting a frozen recording clock while OBS reports active recording.
+function nextProgressState(state, activeRecording, durationSeconds, nowMs, stallTimeoutMs) {
+    if (!activeRecording) {
+        return { active: false, lastDuration: durationSeconds, lastProgressAt: nowMs, stalled: false, stalledForMs: 0 };
+    }
+    if (!state || !state.active || Math.abs(durationSeconds - state.lastDuration) > 0.001) {
+        return { active: true, lastDuration: durationSeconds, lastProgressAt: nowMs, stalled: false, stalledForMs: 0 };
+    }
+    var elapsed = Math.max(0, nowMs - state.lastProgressAt);
+    return {
+        active: true,
+        lastDuration: state.lastDuration,
+        lastProgressAt: state.lastProgressAt,
+        stalled: elapsed >= stallTimeoutMs,
+        stalledForMs: elapsed
+    };
+}
